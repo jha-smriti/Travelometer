@@ -1,0 +1,11 @@
+<% layout('layouts/boilerplate') %>
+
+<h1>My Favorites</h1>
+
+<ul>
+  <% favorites.forEach(f => { %>
+    <li>
+      <a href="/campgrounds/<%= f._id %>"><%= f.title %></a>
+    </li>
+  <% }) %>
+</ul>

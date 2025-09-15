@@ -1,0 +1,15 @@
+<% layout('layouts/boilerplate') %>
+
+<h1>Create Itinerary</h1>
+
+<form action="/itineraries" method="POST" class="validated-form" novalidate>
+  <div class="mb-3">
+    <label for="title">Title</label>
+    <input class="form-control" type="text" name="itinerary[title]" id="title" required />
+  </div>
+  <div class="mb-3">
+    <label for="public">Public</label>
+    <input type="checkbox" name="itinerary[public]" id="public" />
+  </div>
+  <button class="btn btn-primary">Create</button>
+</form>

@@ -1,0 +1,17 @@
+<% layout('layouts/boilerplate') %>
+
+<h1>Itineraries</h1>
+
+<h2>Your Itineraries</h2>
+<ul>
+  <% mine.forEach(i => { %>
+  <li><a href="/itineraries/<%=i._id%>"><%= i.title %></a> by <%= i.author.username %></li>
+  <% }) %>
+</ul>
+
+<h2>Public Itineraries</h2>
+<ul>
+  <% publicItineraries.forEach(i => { %>
+  <li><a href="/itineraries/<%=i._id%>"><%= i.title %></a> by <%= i.author.username %></li>
+  <% }) %>
+</ul>

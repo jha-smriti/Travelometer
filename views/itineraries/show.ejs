@@ -1,0 +1,21 @@
+<% layout('layouts/boilerplate') %>
+
+<h1><%= itinerary.title %></h1>
+<p>Created by <%= itinerary.author.username %></p>
+
+<h3>Stops</h3>
+<ul>
+  <% itinerary.stops.forEach(s => { %>
+    <li>
+      <a href="/campgrounds/<%= s.campground._id %>"><%= s.campground.title %></a>
+      <% if (s.startDate) { %> - <%= new Date(s.startDate).toLocaleDateString() %> <% } %>
+    </li>
+  <% }) %>
+</ul>
+
+<div id="itineraryMap" style="height:350px"></div>
+
+<script>
+  // client-side will need an array of coordinates to plot; can be added later
+  const itinerary = JSON.parse('<%= JSON.stringify(itinerary) %>');
+</script>
